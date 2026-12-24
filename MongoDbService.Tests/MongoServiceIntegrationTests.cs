@@ -104,6 +104,16 @@ public class MongoServiceIntegrationTests
         }
     }
 
+    /// <summary>
+    /// The TTL index addresses the date inside the document a DateTimeOffset is stored as. An application
+    /// that changes the driver's default format would otherwise stop expiry without any error.
+    /// </summary>
+    [Fact]
+    public void The_format_of_the_expiring_field_is_pinned() =>
+        Assert.Equal(BsonType.Document, System.Reflection.CustomAttributeExtensions
+            .GetCustomAttribute<MongoDB.Bson.Serialization.Attributes.BsonRepresentationAttribute>(
+                typeof(ConnectionRecord).GetProperty(nameof(ConnectionRecord.ConnectionDateTimeOffset))!)?.Representation);
+
     [Fact]
     public async Task Should_Not_Throw_When_Connection_Tracking_Write_Fails()
     {
